@@ -1,0 +1,100 @@
+<div class="row  justify-content-center">
+  <div class="col-12 col-md-9  d-flex justify-content-center gap-5 align-items-center">
+    <form [formGroup]="formulario" class="mt-5 p-3 w-25  rounded shadow">
+      <h2 class="text-center">Ingresa tus Datos</h2>
+
+      <label class="mt-3">Código:</label>
+      <input
+        type="text"
+        class="d-block mb-3 w-100 form-control"
+        formControlName="txtcodigo"
+        placeholder="ingrese su codigo"
+      />
+
+      <label>Apellido:</label>
+      <input
+        type="text"
+        class="d-block mb-3 w-100 form-control"
+        formControlName="txtapellido"
+        placeholder="ingrese su apellido"
+      />
+
+      <label>Nombre:</label>
+      <input
+        type="text"
+        class="d-block w-100 mb-3 form-control"
+        placeholder="ingrese su nombre"
+        formControlName="txtname"
+      />
+
+      <label>Carrera Profesional:</label>
+
+      <select formControlName="txtcarrera" class="d-block form-con w-100 mb-4">
+        <option value="computacion">Computación</option>
+
+        <option value="administracion">Administración</option>
+
+        <option value="contabilidad">Contabilidad</option>
+
+        <option value="electronica">Electrónica</option>
+      </select>
+
+      <label>Promedio:</label>
+
+      <input type="number" class="d-block w-100 mb-3 form-control" formControlName="txtpromedio" />
+
+      <label>Cursos desaprobados:</label>
+
+      <input
+        type="number"
+        class="d-block mb-3 w-100 form-control"
+        formControlName="txtcantidadCursos"
+      />
+
+      <label>Tipo de matrícula:</label>
+
+      <select formControlName="txttipoMatricula" class="d-block mb-3 w-100">
+        <option value="regular">Regular</option>
+
+        <option value="becado">Becado</option>
+
+        <option value="trasladoexterno">Traslado externo</option>
+      </select>
+
+      <button type="button" class="btn btn-primary d-block w-100" (click)="calcular()">
+        Evaluar
+      </button>
+    </form>
+
+    <div *ngIf="resultado" class="mt-5 rounded border-start ps-2 border-primary border-3">
+      <h3 class="text-center">Resultado</h3>
+
+      <p>
+        <strong>Estado:</strong>
+        {{ resultado.estado }}
+      </p>
+      <p>
+        <strong>Codigo:</strong>
+        {{ resultado.codigo }}
+      </p>
+      <p>
+        <strong>Nombre:</strong>
+        {{ resultado.nombre }}
+      </p>
+      <p>
+        <strong>Apellido:</strong>
+        {{ resultado.apellido }}
+      </p>
+
+      <p *ngIf="resultado.beneficio">
+        <strong>Beneficio:</strong>
+        {{ resultado.beneficio }}
+      </p>
+
+      <p *ngIf="resultado.observacion">
+        <strong>Observación:</strong>
+        {{ resultado.observacion }}
+      </p>
+    </div>
+  </div>
+</div>
